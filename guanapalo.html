@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guanapalo — Tradición y Sabor en Quimbaya</title>
+<meta name="description" content="Restaurante Guanapalo: 20 años de costillas ahumadas, comida típica y café de origen en Quimbaya, Quindío. Reservas, eventos y catering para empresas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F1712;
+    --ink-2:#2B2019;
+    --ink-soft:#3A2C21;
+    --ember:#E8592B;
+    --ember-2:#C8431C;
+    --verde:#4F7A52;
+    --oro:#D9A441;
+    --crema:#F6EFE2;
+    --crema-dim:#E9DFC9;
+    --line: rgba(246,239,226,0.14);
+    --shadow: 0 20px 60px rgba(10,7,4,0.45);
+    --radius: 4px;
+    --ease: cubic-bezier(.22,.68,0,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--crema);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 32px;}
+  @media(max-width:700px){.wrap{padding:0 20px;}}
+
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ember);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--ember);
+    display:inline-block;
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 0;
+    transition:background .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(24,17,12,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-size:20px;font-weight:600;letter-spacing:0.01em;}
+  .brand img{height:34px;width:auto;filter:brightness(0) invert(1);opacity:.95;}
+  .navlinks{display:flex;align-items:center;gap:36px;font-size:14.5px;font-weight:600;}
+  .navlinks a{opacity:.82;transition:opacity .25s;position:relative;}
+  .navlinks a:hover{opacity:1;}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--ember);transition:width .3s var(--ease);}
+  .navlinks a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;
+    border-radius:2px;
+    font-size:13.5px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;
+    transition:transform .3s var(--ease), background .3s, box-shadow .3s;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .btn-primary{background:var(--ember);color:var(--crema);box-shadow:0 8px 22px rgba(232,89,43,0.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(232,89,43,0.4);}
+  .btn-ghost{border-color:rgba(246,239,226,0.35);color:var(--crema);}
+  .btn-ghost:hover{border-color:var(--crema);background:rgba(246,239,226,0.06);}
+  .navcta{display:flex;align-items:center;gap:18px;}
+  .burger{display:none;width:26px;height:20px;position:relative;cursor:pointer;border:none;background:none;padding:0;}
+  .burger span{position:absolute;left:0;right:0;height:2px;background:var(--crema);transition:.3s;}
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:9px;}
+  .burger span:nth-child(3){top:18px;}
+  .burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg);}
+  .mobile-panel{
+    display:none;position:fixed;inset:0 0 auto 0;top:0;
+    background:var(--ink);z-index:99;padding:100px 28px 40px;
+    flex-direction:column;gap:26px;
+    transform:translateY(-100%);transition:transform .45s var(--ease);
+  }
+  .mobile-panel.open{transform:translateY(0);}
+  .mobile-panel a{font-family:'Fraunces',serif;font-size:26px;font-weight:500;}
+
+  @media(max-width:860px){
+    .navlinks{display:none;}
+    .navcta .btn-ghost{display:none;}
+    .burger{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:flex-end;
+    padding-bottom:110px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-2-m5Kwye8v2VSwk3vj.jpeg') center 30%/cover no-repeat;
+    transform:scale(1.08);
+    animation:heroZoom 18s ease-out forwards;
+  }
+  @keyframes heroZoom{to{transform:scale(1);}}
+  .hero-scrim{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(20,14,10,0.55) 0%, rgba(20,14,10,0.35) 30%, rgba(15,10,7,0.88) 88%, #150e09 100%),
+      linear-gradient(90deg, rgba(15,10,7,0.75) 0%, rgba(15,10,7,0.15) 55%);
+  }
+  .smoke{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;}
+  .smoke span{
+    position:absolute;bottom:-10%;
+    width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle, rgba(246,239,226,0.16) 0%, rgba(246,239,226,0) 70%);
+    filter:blur(6px);
+    animation:drift 16s ease-in infinite;
+  }
+  .smoke span:nth-child(1){left:8%;animation-delay:0s;}
+  .smoke span:nth-child(2){left:34%;width:200px;height:200px;animation-delay:4s;animation-duration:20s;}
+  .smoke span:nth-child(3){left:60%;width:340px;height:340px;animation-delay:8s;animation-duration:22s;}
+  .smoke span:nth-child(4){left:80%;width:220px;height:220px;animation-delay:2s;animation-duration:18s;}
+  @keyframes drift{
+    0%{transform:translateY(0) translateX(0) scale(0.8);opacity:0;}
+    15%{opacity:.6;}
+    100%{transform:translateY(-120vh) translateX(40px) scale(1.6);opacity:0;}
+  }
+  .hero-content{position:relative;z-index:2;width:100%;}
+  .hero-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;}
+  .hero-text h1{
+    font-size:clamp(42px,6.6vw,84px);
+    color:var(--crema);
+    margin:22px 0 26px;
+    max-width:14ch;
+  }
+  .hero-text h1 em{font-style:italic;color:var(--ember);font-weight:500;}
+  .hero-sub{font-size:17px;line-height:1.65;max-width:46ch;color:var(--crema-dim);margin-bottom:36px;}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;}
+  .seal{
+    width:150px;height:150px;flex-shrink:0;
+    animation:spin 34s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .hero-badges{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .hero-badges .num{font-family:'Fraunces',serif;font-size:13px;color:var(--crema-dim);letter-spacing:.08em;}
+  @media(max-width:860px){
+    .hero-grid{flex-direction:column;align-items:flex-start;gap:34px;}
+    .hero{padding-bottom:70px;}
+  }
+
+  .scroll-cue{
+    position:absolute;left:32px;bottom:28px;z-index:2;
+    display:flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--crema-dim);
+  }
+  .scroll-cue .line{width:1px;height:38px;background:linear-gradient(var(--crema-dim),transparent);position:relative;overflow:hidden;}
+  .scroll-cue .line::after{content:"";position:absolute;top:-40px;left:0;width:100%;height:40px;background:var(--ember);animation:scrolldrop 2.2s ease-in-out infinite;}
+  @keyframes scrolldrop{0%{top:-40px;}100%{top:38px;}}
+  @media(max-width:700px){.scroll-cue{display:none;}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--ember);
+    color:var(--ink);
+    padding:16px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+    border-top:1px solid var(--ember-2);
+    border-bottom:1px solid var(--ember-2);
+  }
+  .marquee-track{display:inline-flex;animation:scroll 34s linear infinite;}
+  .marquee-track span{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+    font-size:19px;padding:0 26px;display:inline-flex;align-items:center;gap:26px;
+  }
+  .marquee-track span::after{content:"◆";font-style:normal;font-size:10px;opacity:.6;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  section{padding:120px 0;position:relative;}
+  @media(max-width:700px){section{padding:80px 0;}}
+
+  /* ---------- HISTORIA ---------- */
+  .historia{background:var(--ink);}
+  .historia-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;align-items:center;}
+  .historia-media{position:relative;}
+  .historia-media img{border-radius:var(--radius);width:100%;height:560px;object-fit:cover;box-shadow:var(--shadow);}
+  .historia-media .frame{
+    position:absolute;top:-22px;right:-22px;bottom:22px;left:22px;
+    border:1px solid rgba(232,89,43,0.5);z-index:-1;border-radius:var(--radius);
+  }
+  .stat-chip{
+    position:absolute;bottom:-28px;left:-28px;
+    background:var(--ember);color:var(--ink);
+    padding:22px 26px;border-radius:2px;box-shadow:var(--shadow);
+    max-width:190px;
+  }
+  .stat-chip .n{font-family:'Fraunces',serif;font-size:38px;font-weight:700;line-height:1;}
+  .stat-chip .l{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;}
+  .historia-copy h2{font-size:clamp(30px,3.6vw,44px);margin:18px 0 22px;color:var(--crema);}
+  .historia-copy p{font-size:16.5px;line-height:1.8;color:var(--crema-dim);margin-bottom:18px;}
+  .historia-list{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .historia-list li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--crema);}
+  .historia-list li::before{content:"";width:6px;height:6px;background:var(--verde);border-radius:50%;flex-shrink:0;}
+  @media(max-width:860px){
+    .historia-grid{grid-template-columns:1fr;gap:90px 0;}
+    .historia-media img{height:400px;}
+    .historia-list{grid-template-columns:1fr;}
+  }
+
+  /* ---------- MENU ---------- */
+  .menu-section{background:var(--ink-2);}
+  .menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px;flex-wrap:wrap;}
+  .menu-head h2{font-size:clamp(30px,3.8vw,46px);color:var(--crema);margin-top:16px;max-width:14ch;}
+  .menu-head p{max-width:36ch;color:var(--crema-dim);font-size:15.5px;line-height:1.7;}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  .dish{
+    background:var(--ink-2);
+    padding:0;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+    cursor:pointer;
+  }
+  .dish-img{height:280px;overflow:hidden;position:relative;}
+  .dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+  .dish:hover .dish-img img{transform:scale(1.08);}
+  .dish-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,10,7,.75) 100%);}
+  .dish-body{padding:24px 26px 30px;flex:1;display:flex;flex-direction:column;gap:8px;}
+  .dish-body .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);font-weight:700;}
+  .dish-body h3{font-size:21px;color:var(--crema);font-weight:600;}
+  .dish-body p{font-size:14px;color:var(--crema-dim);line-height:1.6;}
+  @media(max-width:860px){.menu-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.menu-grid{grid-template-columns:1fr;}}
+
+  .menu-cta{margin-top:46px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+  .menu-cta p{font-size:13.5px;color:var(--crema-dim);}
+
+  /* ---------- EVENTOS ---------- */
+  .eventos{background:var(--ink);position:relative;}
+  .eventos::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(232,89,43,0.035) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .eventos-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .eventos-copy h2{font-size:clamp(30px,3.6vw,44px);color:var(--crema);margin:18px 0 22px;max-width:13ch;}
+  .eventos-copy > p{font-size:16.5px;line-height:1.8;color:var(--crema-dim);margin-bottom:30px;max-width:48ch;}
+  .feature-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .feature-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;border-bottom:1px solid var(--line);
+    gap:20px;
+  }
+  .feature-item h4{font-size:17px;color:var(--crema);font-weight:600;}
+  .feature-item p{font-size:13.5px;color:var(--crema-dim);margin-top:4px;max-width:36ch;}
+  .feature-item .ic{width:44px;height:44px;border:1px solid var(--verde);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--verde);}
+  .eventos-media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .eventos-media img{width:100%;height:600px;object-fit:cover;}
+  .eventos-media .quote{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(0deg, rgba(15,10,7,0.92) 30%, transparent 100%);
+    padding:36px 28px 26px;
+  }
+  .eventos-media .quote p{font-family:'Fraunces',serif;font-style:italic;font-size:19px;color:var(--crema);line-height:1.5;}
+  @media(max-width:860px){
+    .eventos-grid{grid-template-columns:1fr;gap:50px;}
+    .eventos-media img{height:380px;}
+  }
+
+  /* ---------- GALERIA ---------- */
+  .galeria{background:var(--ink-2);}
+  .gal-head{margin-bottom:50px;}
+  .gal-head h2{font-size:clamp(30px,3.6vw,44px);color:var(--crema);margin-top:16px;}
+  .gal-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:150px;
+    gap:10px;
+  }
+  .gal-grid figure{margin:0;overflow:hidden;border-radius:2px;cursor:pointer;position:relative;}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);}
+  .gal-grid figure:hover img{transform:scale(1.1);}
+  .gal-grid figure:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .gal-grid figure:nth-child(4){grid-row:span 2;}
+  .gal-grid figure:nth-child(6){grid-column:span 2;}
+  @media(max-width:860px){
+    .gal-grid{grid-template-columns:repeat(2,1fr);}
+    .gal-grid figure:nth-child(1){grid-column:span 2;}
+  }
+
+  /* ---------- CONTACTO ---------- */
+  .contacto{background:var(--ink);}
+  .contacto-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;}
+  .contacto-copy h2{font-size:clamp(30px,3.6vw,44px);color:var(--crema);margin:18px 0 30px;max-width:12ch;}
+  .info-block{display:flex;gap:20px;padding:24px 0;border-top:1px solid var(--line);}
+  .info-block:last-of-type{border-bottom:1px solid var(--line);}
+  .info-block .ic{color:var(--ember);flex-shrink:0;margin-top:2px;}
+  .info-block h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--crema-dim);font-weight:700;margin-bottom:6px;}
+  .info-block p{font-size:16px;color:var(--crema);line-height:1.6;}
+  .social-row{display:flex;gap:14px;margin-top:34px;}
+  .social-row a{
+    width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:.3s;
+  }
+  .social-row a:hover{border-color:var(--ember);background:rgba(232,89,43,0.12);}
+  .contacto-card{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:4px;
+    padding:44px 38px;display:flex;flex-direction:column;gap:26px;height:fit-content;
+  }
+  .contacto-card h3{font-size:24px;color:var(--crema);}
+  .contacto-card p{font-size:14.5px;color:var(--crema-dim);line-height:1.7;}
+  .hours-table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  .hours-table td{padding:10px 0;border-top:1px solid var(--line);}
+  .hours-table td:first-child{color:var(--crema-dim);}
+  .hours-table td:last-child{text-align:right;color:var(--crema);font-weight:600;}
+  @media(max-width:860px){.contacto-grid{grid-template-columns:1fr;gap:50px;}}
+
+  footer{
+    background:var(--ink-2);border-top:1px solid var(--line);
+    padding:50px 0 30px;
+  }
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
+  .foot-brand{font-family:'Fraunces',serif;font-size:20px;font-weight:600;}
+  .foot-links{display:flex;gap:30px;font-size:13.5px;font-weight:600;flex-wrap:wrap;}
+  .foot-links a{opacity:.75;transition:.25s;}
+  .foot-links a:hover{opacity:1;}
+  .foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--crema-dim);}
+
+  /* WhatsApp float */
+  .wa-float{
+    position:fixed;bottom:26px;right:26px;z-index:80;
+    width:58px;height:58px;border-radius:50%;
+    background:var(--verde);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,0.4);}50%{box-shadow:0 10px 30px rgba(79,122,82,0.55);}}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;background:rgba(10,7,4,0.94);z-index:200;
+    display:flex;align-items:center;justify-content:center;padding:40px;
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox img{max-width:90vw;max-height:86vh;object-fit:contain;border-radius:4px;}
+  .lightbox-close{position:absolute;top:26px;right:32px;color:var(--crema);font-size:32px;cursor:pointer;font-family:'Fraunces',serif;line-height:1;}
+
+  ::selection{background:var(--ember);color:var(--crema);}
+  :focus-visible{outline:2px solid var(--ember);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/kbOktgYITMeQKLK2/resturante-guanapalo-AE0oe53EX7Ur0NBa.png" alt="Guanapalo">
+      Guanapalo
+    </a>
+    <div class="navlinks">
+      <a href="#historia">Historia</a>
+      <a href="#menu">Menú</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="navcta">
+      <a href="https://wa.me/+573216481500" target="_blank" rel="noopener" class="btn btn-ghost">Reservar</a>
+      <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#historia">Historia</a>
+  <a href="#menu">Menú</a>
+  <a href="#eventos">Eventos</a>
+  <a href="#galeria">Galería</a>
+  <a href="#contacto">Contacto</a>
+  <a href="https://wa.me/+573216481500" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:10px;width:fit-content;">Reservar por WhatsApp</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="smoke"><span></span><span></span><span></span><span></span></div>
+
+  <div class="wrap hero-content">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Quimbaya · Quindío</span>
+        <h1>Veinte años cocinando a <em>fuego lento</em></h1>
+        <p class="hero-sub">En el corazón del eje cafetero convertimos una receta familiar en un lugar de encuentro: costillas ahumadas, sabor típico y un ambiente que funciona tan bien para una comida de negocios como para un domingo en familia.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-primary">Ver el menú</a>
+          <a href="https://wa.me/+573216481500" target="_blank" rel="noopener" class="btn btn-ghost">Reservar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="hero-badges">
+        <svg class="seal" viewBox="0 0 200 200">
+          <defs>
+            <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0"/>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="none" stroke="#E8592B" stroke-width="1.2"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#E8592B" stroke-width="1"/>
+          <text font-family="Manrope" font-size="10.5" font-weight="700" letter-spacing="3" fill="#F6EFE2">
+            <textPath href="#circlePath" startOffset="0%">GUANAPALO · TRADICIÓN Y SABOR · QUIMBAYA ·</textPath>
+          </text>
+          <text x="100" y="94" text-anchor="middle" font-family="Fraunces" font-size="30" font-weight="700" fill="#F6EFE2">20</text>
+          <text x="100" y="116" text-anchor="middle" font-family="Manrope" font-size="9" letter-spacing="2" fill="#E8592B">AÑOS</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span class="line"></span> Desliza</div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Costillas Ahumadas</span><span>Bandeja Paisa</span><span>Café de Origen</span><span>Frijoles con Cartílago</span><span>Parrilla Artesanal</span>
+    <span>Costillas Ahumadas</span><span>Bandeja Paisa</span><span>Café de Origen</span><span>Frijoles con Cartílago</span><span>Parrilla Artesanal</span>
+  </div>
+</div>
+
+<!-- ================= HISTORIA ================= -->
+<section class="historia" id="historia">
+  <div class="wrap historia-grid">
+    <div class="historia-media reveal">
+      <div class="frame"></div>
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1366,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-1-mxBZQ02rRZfPrRP7.jpeg" alt="Interior de Restaurante Guanapalo">
+      <div class="stat-chip">
+        <div class="n">20</div>
+        <div class="l">Años de tradición en Quimbaya</div>
+      </div>
+    </div>
+    <div class="historia-copy reveal">
+      <span class="eyebrow">Nuestra historia</span>
+      <h2>Una brasa que no se apaga</h2>
+      <p>Guanapalo nació como un restaurante de barrio y hoy es un punto de referencia gastronómico en Quimbaya. Ahumamos las costillas de forma artesanal, con los tiempos que exige la receta, sin atajos.</p>
+      <p>Cada plato —desde la bandeja paisa hasta los frijoles con cartílago— se prepara con ingredientes seleccionados y el mismo cuidado del primer día, en un espacio pensado para quedarse un rato: reuniones de trabajo, celebraciones familiares o una parada obligada si vas de paso por el Quindío.</p>
+      <ul class="historia-list">
+        <li>Ahumado artesanal diario</li>
+        <li>Ingredientes de la región</li>
+        <li>Café de origen quindiano</li>
+        <li>Ambiente acogedor y ágil</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div>
+        <span class="eyebrow">Nuestros platos</span>
+        <h2>Lo que no puede faltar en tu mesa</h2>
+      </div>
+      <p>Una carta compacta y bien hecha, pensada para almuerzos ágiles entre semana y mesas largas de fin de semana.</p>
+    </div>
+
+    <div class="menu-grid reveal">
+      <div class="dish" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,h=1280,fit=crop/kbOktgYITMeQKLK2/costillas-ahumadas-restaurante-guanapalo-quimbaya-quindio-A85wN1KEBZhVqRwM.jpg">
+        <div class="dish-img"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=525,fit=crop/kbOktgYITMeQKLK2/costillas-ahumadas-restaurante-guanapalo-quimbaya-quindio-A85wN1KEBZhVqRwM.jpg" alt="Costillas ahumadas"></div>
+        <div class="dish-body">
+          <span class="tag">Especialidad</span>
+          <h3>Costillas Ahumadas</h3>
+          <p>Nuestra firma: horas de ahumado lento hasta que la carne se despega del hueso.</p>
+        </div>
+      </div>
+
+      <div class="dish" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=386,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-4-YrDl2zKvbru9r1Dy.jpg">
+        <div class="dish-img"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=386,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-4-YrDl2zKvbru9r1Dy.jpg" alt="Bandeja Paisa"></div>
+        <div class="dish-body">
+          <span class="tag">Clásico</span>
+          <h3>Bandeja Paisa</h3>
+          <p>El plato típico completo: la forma más honesta de conocer la cocina nacional.</p>
+        </div>
+      </div>
+
+      <div class="dish" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=611,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-2-Y4LVK3RQvkuGVzXX.jpg">
+        <div class="dish-img"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=475,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-2-Y4LVK3RQvkuGVzXX.jpg" alt="Lomo de cerdo hawaiano"></div>
+        <div class="dish-body">
+          <span class="tag">Favorito</span>
+          <h3>Lomo de Cerdo Hawaiano</h3>
+          <p>Un giro dulce y jugoso a la carta, pensado para quien busca algo distinto.</p>
+        </div>
+      </div>
+
+      <div class="dish" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=607,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-6-mP4n9eRkreTzNa1R.jpg">
+        <div class="dish-img"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=473,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-6-mP4n9eRkreTzNa1R.jpg" alt="Hamburguesa artesanal"></div>
+        <div class="dish-body">
+          <span class="tag">Casual</span>
+          <h3>Hamburguesa Artesanal</h3>
+          <p>Para el almuerzo rápido entre reuniones, sin sacrificar sabor.</p>
+        </div>
+      </div>
+
+      <div class="dish" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1366,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-1-mxBZQ02rRZfPrRP7.jpeg">
+        <div class="dish-img"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=525,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-1-mxBZQ02rRZfPrRP7.jpeg" alt="Café de origen"></div>
+        <div class="dish-body">
+          <span class="tag">Sobremesa</span>
+          <h3>Café de Origen</h3>
+          <p>Espresso, cappuccino o latte con grano de la región cafetera.</p>
+        </div>
+      </div>
+
+      <div class="dish" data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=683,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-2-AwvMX2QQr6uZ8Rlj.jpg">
+        <div class="dish-img"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=683,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-2-AwvMX2QQr6uZ8Rlj.jpg" alt="Picadas para compartir"></div>
+        <div class="dish-body">
+          <span class="tag">Para compartir</span>
+          <h3>Picadas</h3>
+          <p>Ideales para una mesa de trabajo distendida o un grupo grande.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-cta reveal">
+      <a href="#" class="btn btn-primary" id="openCarta">Ver carta completa</a>
+      <p>o escríbenos por WhatsApp y te la enviamos al momento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTOS ================= -->
+<section class="eventos" id="eventos">
+  <div class="wrap eventos-grid">
+    <div class="eventos-copy reveal">
+      <span class="eyebrow">Reuniones y eventos</span>
+      <h2>También pensado para el trabajo</h2>
+      <p>Cada vez más equipos y empresas de la región eligen Guanapalo para almuerzos de trabajo, cierres de negocio y celebraciones corporativas. Un espacio cómodo, atención ágil y menús que se adaptan al grupo.</p>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div>
+            <h4>Almuerzos de negocios</h4>
+            <p>Mesas tranquilas y servicio ágil para reuniones entre semana.</p>
+          </div>
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div>
+            <h4>Grupos y eventos corporativos</h4>
+            <p>Coordinamos menús y horarios para equipos y celebraciones de empresa.</p>
+          </div>
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2 20c0-3.3 3-5 7-5s7 1.7 7 5"/><path d="M15.5 15.2c2.7.3 4.5 1.8 4.5 4.8"/></svg>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div>
+            <h4>Reservas anticipadas</h4>
+            <p>Confirma tu mesa o evento por WhatsApp con la anticipación que necesites.</p>
+          </div>
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:34px;">
+        <a href="https://wa.me/+573216481500?text=Hola,%20quiero%20cotizar%20un%20evento%20o%20almuerzo%20de%20trabajo" target="_blank" rel="noopener" class="btn btn-primary">Cotiza tu evento</a>
+      </div>
+    </div>
+
+    <div class="eventos-media reveal">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,h=1280,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-1-YNqyZ4nDZ7CLeJ1P.jpg" alt="Ambiente del restaurante Guanapalo">
+      <div class="quote">
+        <p>"Un lugar donde se puede cerrar un negocio y también celebrar un cumpleaños, en la misma semana."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="gal-head reveal">
+      <span class="eyebrow">Galería</span>
+      <h2>El ambiente Guanapalo</h2>
+    </div>
+    <div class="gal-grid reveal">
+      <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-2-m5Kwye8v2VSwk3vj.jpeg">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=502,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-2-m5Kwye8v2VSwk3vj.jpeg" alt="Fachada Guanapalo">
+      </figure>
+      <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,h=1280,fit=crop/kbOktgYITMeQKLK2/costillas-ahumadas-restaurante-guanapalo-quimbaya-quindio-A85wN1KEBZhVqRwM.jpg">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=257,fit=crop/kbOktgYITMeQKLK2/costillas-ahumadas-restaurante-guanapalo-quimbaya-quindio-A85wN1KEBZhVqRwM.jpg" alt="Costillas">
+      </figure>
+      <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=607,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-3-mxBZQ0PnZGF7O9qE.jpg">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=475,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-3-mxBZQ0PnZGF7O9qE.jpg" alt="Bandeja paisa">
+      </figure>
+      <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=534,fit=crop/kbOktgYITMeQKLK2/9-mp8vzrBrLVIGgwoj.jpg">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=342,fit=crop/kbOktgYITMeQKLK2/9-mp8vzrBrLVIGgwoj.jpg" alt="Interior del restaurante">
+      </figure>
+      <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=607,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-6-mP4n9eRkreTzNa1R.jpg">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=473,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-6-mP4n9eRkreTzNa1R.jpg" alt="Hamburguesa artesanal">
+      </figure>
+      <figure data-full="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=683,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-2-AwvMX2QQr6uZ8Rlj.jpg">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=683,fit=crop/kbOktgYITMeQKLK2/restaurante-guanapalo-quimbaya-quindio-2-AwvMX2QQr6uZ8Rlj.jpg" alt="Picadas">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="contacto" id="contacto">
+  <div class="wrap contacto-grid">
+    <div class="contacto-copy reveal">
+      <span class="eyebrow">Visítanos</span>
+      <h2>Te esperamos en Quimbaya</h2>
+
+      <div class="info-block">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <div>
+          <h4>Dirección</h4>
+          <p>Calle 15 # 6-37, Quimbaya, Quindío</p>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .6 2.9a2 2 0 0 1-.5 2.1L8 10c1.3 2.6 3.4 4.7 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.5 2.9.6a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div>
+          <h4>Teléfono</h4>
+          <p>321 648 1500</p>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="https://www.instagram.com/guanapalo_restaurant/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="https://web.facebook.com/profile.php?id=100067836587004" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H8v3h2v6h3v-6h3l1-3h-4v-2a1 1 0 0 1 1-1z"/></svg></a>
+        <a href="https://wa.me/+573216481500" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.3 2.8 2.7 5.2 5.5 5.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="contacto-card reveal">
+      <h3>Horario de atención</h3>
+      <table class="hours-table">
+        <tr><td>Lunes a Miércoles</td><td>11:00 am – 8:00 pm</td></tr>
+        <tr><td>Jueves a Domingo</td><td>11:00 am – 9:00 pm</td></tr>
+      </table>
+      <p>Para grupos grandes o eventos corporativos, te recomendamos reservar con anticipación.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://wa.me/+573216481500" target="_blank" rel="noopener" class="btn btn-primary">Reservar</a>
+        <a href="https://www.google.com/maps/dir//#+a+6-81,,+Cl.+15+%2361,+Quimbaya,+Quind%C3%ADo/@4.6231745,-75.8452007,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x8e3860ffd669b309:0xc58fffa3f9a2025f!2m2!1d-75.7627987!2d4.6231793" target="_blank" rel="noopener" class="btn btn-ghost">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">Guanapalo</div>
+      <div class="foot-links">
+        <a href="#historia">Historia</a>
+        <a href="#menu">Menú</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Restaurante Guanapalo · Quimbaya, Quindío</span>
+      <span>Tradición y sabor desde hace 20 años</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/+573216481500" target="_blank" rel="noopener" class="wa-float" aria-label="Escríbenos por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F6EFE2" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.3 2.8 2.7 5.2 5.5 5.5"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img id="lightboxImg" src="" alt="Vista ampliada">
+</div>
+
+<script>
+  // Nav scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    panel.classList.toggle('open');
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    panel.classList.remove('open');
+  }));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  function openLightbox(src){
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
+  }
+  document.querySelectorAll('.dish, .gal-grid figure').forEach(el => {
+    el.addEventListener('click', () => openLightbox(el.getAttribute('data-full')));
+  });
+  document.getElementById('openCarta').addEventListener('click', (e) => {
+    e.preventDefault();
+    openLightbox('https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=2800,h=1750,fit=crop/kbOktgYITMeQKLK2/carta-menu-guanapalo-2-A3Ql7xeM1yTyrKGe.jpg');
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
+
+</body>
+</html>
